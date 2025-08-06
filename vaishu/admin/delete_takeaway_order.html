@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <link rel="shortcut icon" href="/images/favicon-icon.png" type="image/x-icon">
+        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+        <title>Cancel Takeaway Order</title>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+        <style>
+            @import url('https://fonts.googleapis.com/css?family=Titillium+Web');
+            .nav{
+                background-color: blue;
+                color: white;
+                font-size: 24px;
+                width: 100%;
+            }
+            .nav a{
+                color: white;
+                font-size: 24px;
+                text-decoration: none;
+                padding : 10px;
+            }
+            *{
+                font-family: 'Titillium Web', sans-serif;
+            }
+            table, th, tr, td{
+                text-align: center;
+                padding: 5px;
+                border-collapse : collapse;
+            }
+            table th{
+                background-color: #efefef;
+            }
+            h1{
+                text-align: center;
+            }
+            a{
+                text-decoration: none;
+            }
+            a :: hover{
+                text-decoration: underline;
+            }
+            h2{
+                padding: 10px;
+                text-align: center;
+            }
+            .empty{
+                padding: 10px;
+            }
+            .src{
+                text-align: center;
+                padding: 10px; 
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="nav nav-pills flex-column flex-sm-row">
+            <a class="flex-sm-fill text-sm-center nav-link active" href="admin-panel.html">Back to Admin Panel</a>
+        </nav>
+        <h2>Are You Sure You Want To Cancel This Order?</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr> 
+                        <th>No</th>
+                        <th>Name</th>
+                        <th>E-Mail</th>
+                        <th>Mobile</th>
+                        <th>Address</th>
+                        <th>Date</th>
+                        <th>Pickup Time</th>
+                        <th>Total Bill</th>
+                        <th>Payment Mode</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="orderId">1001</td>
+                        <td>Rahul Sharma</td>
+                        <td>rahul@email.com</td>
+                        <td>9876543210</td>
+                        <td>123 Main Street, City</td>
+                        <td>15/12/2024</td>
+                        <td>07:30:00 PM</td>
+                        <td>₹850</td>
+                        <td>Cash</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="text-center mt-4">
+            <form id="cancelForm">
+                <button type="submit" name="delete" class="btn btn-danger mr-3">Yes, Cancel Order</button>
+                <button type="button" name="cancel" class="btn btn-secondary" onclick="goBack()">No, Go Back</button>
+            </form>
+        </div>
+        <script>
+            // Get order ID from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const tuid = urlParams.get('tuid');
+            if (tuid) {
+                document.getElementById('orderId').textContent = tuid;
+            }
+            
+            document.getElementById('cancelForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (confirm('Are you absolutely sure you want to cancel this order? This action cannot be undone.')) {
+                    alert('Order cancelled successfully! Customer will be notified via email.');
+                    window.location.href = 'view_takeaway_order.html';
+                }
+            });
+            
+            function goBack() {
+                window.location.href = 'view_takeaway_order.html';
+            }
+        </script>
+    </body>
+</html> 

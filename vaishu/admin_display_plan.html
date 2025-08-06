@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="shortcut icon" href="images/favicon-icon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <title>Banquet Plans - Admin</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Titillium+Web');
+        .nav{
+            background-color: blue;
+            color: white;
+            font-size: 24px;
+            width: 100%;
+        }
+        .nav a{
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            padding : 10px;
+        }
+        *{
+            font-family: 'Titillium Web', sans-serif;
+        }
+        table, th, tr, td{
+            text-align: center;
+            padding: 10px;
+            border-collapse : collapse;
+        }
+        .title2{
+            text-align: center;
+            color: #66afe9;
+            background-color: #efefef;
+            padding: 2%;
+        }
+        table th{
+            background-color: #efefef;
+        }
+        h1{
+            text-align: center;
+        }
+        a{
+            text-decoration: none;
+        }
+        h2{
+            text-align:center;
+            padding: 10px;
+        }
+    </style>  
+</head>
+<body>
+    <nav class="nav nav-pills flex-column flex-sm-row">
+        <a class="flex-sm-fill text-sm-center nav-link active" href="admin-panel.html">Home</a>
+        <a class="flex-sm-fill text-sm-center nav-link" href="plan_data.html">Add Plan</a>
+    </nav>
+    <div class="empty">
+    </div>
+    <h2>Plan Details</h2>
+    <div class="table-responsive">
+        <table class="table">
+            <tr> 
+                <th>No</th>
+                <th>Plan Name</th>
+                <th>Price</th>
+                <th>Features</th>
+                <th>Image</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Basic Plan</td>
+                <td>₹5,000</td>
+                <td>Basic decoration, 50 guests capacity, standard catering</td>
+                <td><img src="plan_imageRs. 25000.jpeg" height="200" width="200" alt="Basic Plan" /></td>   
+                <td><a href="update_plan.html?mbid=1">Update Plan</a></td>
+                <td><a href="admin_remove_plan.html?mbid=1">Remove Plan</a></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Standard Plan</td>
+                <td>₹8,000</td>
+                <td>Enhanced decoration, 100 guests capacity, premium catering</td>
+                <td><img src="plan_imageRs. 25000.jpeg" height="200" width="200" alt="Standard Plan" /></td>   
+                <td><a href="update_plan.html?mbid=2">Update Plan</a></td>
+                <td><a href="admin_remove_plan.html?mbid=2">Remove Plan</a></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Premium Plan</td>
+                <td>₹12,000</td>
+                <td>Luxury decoration, 150 guests capacity, gourmet catering</td>
+                <td><img src="plan_imageRs. 25000.jpeg" height="200" width="200" alt="Premium Plan" /></td>   
+                <td><a href="update_plan.html?mbid=3">Update Plan</a></td>
+                <td><a href="admin_remove_plan.html?mbid=3">Remove Plan</a></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Luxury Plan</td>
+                <td>₹20,000</td>
+                <td>Ultimate decoration, 200+ guests capacity, 5-star catering</td>
+                <td><img src="plan_imageRs. 25000.jpeg" height="200" width="200" alt="Luxury Plan" /></td>   
+                <td><a href="update_plan.html?mbid=4">Update Plan</a></td>
+                <td><a href="admin_remove_plan.html?mbid=4">Remove Plan</a></td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html> 

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Test - Restaurant Management</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.14.0/css/all.css">
+    
+    <!-- Firebase SDK (excluding storage as requested) -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-5">Firebase Backend Test</h1>
+                <p class="text-center mb-4">
+                    <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+                    <a href="takeaway.html" class="btn btn-primary">View Menu</a>
+                    <a href="auth/firebase-login.html" class="btn btn-success">Login</a>
+                    <a href="auth/firebase-register.html" class="btn btn-info">Register</a>
+                </p>
+                
+                <div id="test-results"></div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Test Actions</h5>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-primary btn-block mb-2" onclick="testAuthentication()">
+                                    <i class="fas fa-user-check"></i> Test Authentication
+                                </button>
+                                <button class="btn btn-success btn-block mb-2" onclick="testDatabase()">
+                                    <i class="fas fa-database"></i> Test Database
+                                </button>
+                                <button class="btn btn-warning btn-block mb-2" onclick="addSampleData()">
+                                    <i class="fas fa-plus"></i> Add Sample Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Current Status</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="status-display">
+                                    <p><strong>Firebase:</strong> <span id="firebase-status">Checking...</span></p>
+                                    <p><strong>Authentication:</strong> <span id="auth-status">Not tested</span></p>
+                                    <p><strong>Database:</strong> <span id="db-status">Not tested</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Console Output</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="console-output" style="background: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; max-height: 300px; overflow-y: auto;">
+                                    <p>Firebase test console will appear here...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="firebase-config.js"></script>
+    <script src="js/firebase-api.js"></script>
+    <script>
+        let testResults = [];
+        
+        // Initialize test
+        document.addEventListener('DOMContentLoaded', function() {
+            testFirebaseInitialization();
+        });
+        
+        // Test Firebase initialization
+        function testFirebaseInitialization() {
+            try {
+                const app = firebase.app();
+                logMessage('✅ Firebase initialized successfully: ' + app.name);
+                document.getElementById('firebase-status').textContent = 'Connected';
+                document.getElementById('firebase-status').className = 'text-success';
+            } catch (error) {
+                logMessage('❌ Firebase initialization failed: ' + error.message);
+                document.getElementById('firebase-status').textContent = 'Failed';
+                document.getElementById('firebase-status').className = 'text-danger';
+            }
+        }
+        
+        // Test authentication
+        async function testAuthentication() {
+            logMessage('🔐 Testing authentication...');
+            
+            try {
+                // Test sign up
+                const testEmail = 'test@example.com';
+                const testPassword = 'testpass123';
+                
+                logMessage('Creating test user...');
+                const signUpResult = await firebaseAPI.signUp(testEmail, testPassword, {
+                    name: 'Test User',
+                    phone: '1234567890'
+                });
+                
+                if (signUpResult.success) {
+                    logMessage('✅ User created successfully');
+                    document.getElementById('auth-status').textContent = 'Working';
+                    document.getElementById('auth-status').className = 'text-success';
+                    
+                    // Test sign in
+                    logMessage('Testing sign in...');
+                    const signInResult = await firebaseAPI.signIn(testEmail, testPassword);
+                    
+                    if (signInResult.success) {
+                        logMessage('✅ Sign in successful');
+                        
+                        // Test sign out
+                        logMessage('Testing sign out...');
+                        const signOutResult = await firebaseAPI.signOut();
+                        
+                        if (signOutResult.success) {
+                            logMessage('✅ Sign out successful');
+                        } else {
+                            logMessage('❌ Sign out failed: ' + signOutResult.error);
+                        }
+                    } else {
+                        logMessage('❌ Sign in failed: ' + signInResult.error);
+                    }
+                } else {
+                    logMessage('❌ User creation failed: ' + signUpResult.error);
+                    document.getElementById('auth-status').textContent = 'Failed';
+                    document.getElementById('auth-status').className = 'text-danger';
+                }
+            } catch (error) {
+                logMessage('❌ Authentication test failed: ' + error.message);
+                document.getElementById('auth-status').textContent = 'Failed';
+                document.getElementById('auth-status').className = 'text-danger';
+            }
+        }
+        
+        // Test database
+        async function testDatabase() {
+            logMessage('🗄️ Testing database...');
+            
+            try {
+                // Test reading from database
+                logMessage('Testing database read...');
+                const menuResult = await firebaseAPI.getMenu();
+                
+                if (menuResult.success) {
+                    logMessage('✅ Database read successful. Found ' + menuResult.data.length + ' menu items');
+                    document.getElementById('db-status').textContent = 'Working';
+                    document.getElementById('db-status').className = 'text-success';
+                } else {
+                    logMessage('❌ Database read failed: ' + menuResult.error);
+                    document.getElementById('db-status').textContent = 'Failed';
+                    document.getElementById('db-status').className = 'text-danger';
+                }
+                
+                // Test categories
+                logMessage('Testing categories...');
+                const categoriesResult = await firebaseAPI.getCategories();
+                
+                if (categoriesResult.success) {
+                    logMessage('✅ Categories loaded successfully. Found ' + categoriesResult.data.length + ' categories');
+                } else {
+                    logMessage('❌ Categories failed: ' + categoriesResult.error);
+                }
+                
+            } catch (error) {
+                logMessage('❌ Database test failed: ' + error.message);
+                document.getElementById('db-status').textContent = 'Failed';
+                document.getElementById('db-status').className = 'text-danger';
+            }
+        }
+        
+        // Add sample data
+        async function addSampleData() {
+            logMessage('📝 Adding sample data...');
+            
+            try {
+                // Add categories
+                const categories = [
+                    { name: 'Starters', img: 'starters.jpg' },
+                    { name: 'Main Course', img: 'main_course.jpg' },
+                    { name: 'Desserts', img: 'desserts.jpg' },
+                    { name: 'Beverages', img: 'beverages.jpg' },
+                    { name: 'Breads', img: 'breads.jpg' },
+                    { name: 'Rice & Noodles', img: 'rice_noodles.jpg' }
+                ];
+                
+                logMessage('Adding categories...');
+                for (const category of categories) {
+                    const result = await firebaseAPI.addCategory(category);
+                    if (result.success) {
+                        logMessage('✅ Added category: ' + category.name);
+                    } else {
+                        logMessage('❌ Failed to add category: ' + category.name);
+                    }
+                }
+                
+                // Add menu items
+                const menuItems = [
+                    {
+                        name: 'Chicken Tikka',
+                        description: 'Tender chicken pieces marinated in spices and grilled',
+                        price: 250.00,
+                        type: 'starters',
+                        img: 'chicken_tikka.jpg',
+                        status: 'active'
+                    },
+                    {
+                        name: 'Paneer Butter Masala',
+                        description: 'Cottage cheese in rich tomato gravy',
+                        price: 180.00,
+                        type: 'main_course',
+                        img: 'paneer_butter_masala.jpg',
+                        status: 'active'
+                    },
+                    {
+                        name: 'Gulab Jamun',
+                        description: 'Sweet dessert balls in sugar syrup',
+                        price: 80.00,
+                        type: 'desserts',
+                        img: 'gulab_jamun.jpg',
+                        status: 'active'
+                    },
+                    {
+                        name: 'Masala Chai',
+                        description: 'Traditional Indian spiced tea',
+                        price: 30.00,
+                        type: 'beverages',
+                        img: 'masala_chai.jpg',
+                        status: 'active'
+                    }
+                ];
+                
+                logMessage('Adding menu items...');
+                for (const item of menuItems) {
+                    const result = await firebaseAPI.addMenuItem(item);
+                    if (result.success) {
+                        logMessage('✅ Added menu item: ' + item.name);
+                    } else {
+                        logMessage('❌ Failed to add menu item: ' + item.name);
+                    }
+                }
+                
+                logMessage('🎉 Sample data added successfully!');
+                
+            } catch (error) {
+                logMessage('❌ Failed to add sample data: ' + error.message);
+            }
+        }
+        
+        // Log message to console output
+        function logMessage(message) {
+            const consoleOutput = document.getElementById('console-output');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('p');
+            logEntry.innerHTML = `<span class="text-muted">[${timestamp}]</span> ${message}`;
+            consoleOutput.appendChild(logEntry);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+            
+            // Also log to browser console
+            console.log(message);
+        }
+    </script>
+</body>
+</html> 

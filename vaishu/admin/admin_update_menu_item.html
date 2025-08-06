@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+        <style>
+            input, span{
+                display: inline;
+            }
+            td{
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .menu-item{
+                border: 2px solid black;
+                border-radius: 5px;
+                margin: 5px;
+                text-align: center;
+            }
+            .m-item{
+                border: 2px solid-black;
+                border-radius: 5px;
+                text-align: center;
+            }
+            .update{
+                text-align: center;
+            }
+            .nav{
+                background-color: blue;
+                color: white;
+                font-size: 24px;
+                width: 100%;
+            }
+            .nav a{
+                color: white;
+                font-size: 24px;
+                text-decoration: none;
+                padding : 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="nav nav-pills flex-column flex-sm-row">
+            <a class="flex-sm-fill text-sm-center nav-link active" href="admin-panel.html">Back to Admin Panel</a>
+        </nav>
+        <center><h2>Selected Menu Plan: Premium</h2></center>
+        <div class="menu-item">
+            <form id="menuSelectionForm">
+                <table>
+                    <tr style="margin-top: 10px;">
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="drink1" value="Drink-1" class="custom-control-input" id="drink1"/>  
+                                <label class="custom-control-label" for="drink1">Drink 1</label>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="drink2" value="Drink-2" class="custom-control-input" id="drink2"/>
+                                <label class="custom-control-label" for="drink2">Drink 2</label>
+                            </div>           
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="soup1" value="Soup-1" class="custom-control-input" id="soup1"/>
+                                <label class="custom-control-label" for="soup1">Soup 1</label>
+                            </div>     
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="soup2" value="Soup-2" class="custom-control-input" id="soup2"/>
+                                <label class="custom-control-label" for="soup2">Soup 2</label>    
+                            </div>           
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="starter" id="starter" value="Starter" class="custom-control-input" />
+                                <label class="custom-control-label" for="starter">Starter</label>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="salad1" id="salad1" value="Salad-1" class="custom-control-input"/>  
+                                <label class="custom-control-label" for="salad1">Salad 1</label>
+                            </div>           
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="salad2" id="salad2" value="Salad-2" class="custom-control-input"/>    
+                                <label class="custom-control-label" for="salad2">Salad 2</label>
+                            </div>           
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="farsan" id="farsan" value="Farsan" class="custom-control-input"/>
+                                <label class="custom-control-label" for="farsan">Farsan</label>
+                            </div> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="snack" id="snack" value="Snacks" class="custom-control-input"/>
+                                <label class="custom-control-label" for="snack">Snack</label>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="baked" id="baked" value="Baked-Dish" class="custom-control-input"/>
+                                <label class="custom-control-label" for="baked">Baked Dish</label>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="italian" value="Italian" id="italian" class="custom-control-input"/>
+                                <label class="custom-control-label" for="italian">Italian</label>
+                            </div>   
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="mexican" id="mexican" value="Mexican" class="custom-control-input"/>
+                                <label class="custom-control-label" for="mexican">Mexican</label>
+                            </div>           
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="veggie1" id="veggie1" value="Veggies-1" class="custom-control-input"/>
+                                <label class="custom-control-label" for="veggie1">Veggies 1</label>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="veggie2" id="veggie2" value="Veggies-2" class="custom-control-input"/>
+                                <label class="custom-control-label" for="veggie2">Veggies 2</label>
+                            </div>           
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="veggie3" id="veggie3" value="Veggies-3" class="custom-control-input"/>
+                                <label class="custom-control-label" for="veggie3">Veggies 3</label>
+                            </div>                       
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="paneer" id="paneer" value="Paneer" class="custom-control-input"/>
+                                <label class="custom-control-label" for="paneer">Paneer</label>
+                            </div>   
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="rice" id="rice" value="Rice" class="custom-control-input"/>
+                                <label class="custom-control-label" for="rice">Rice</label>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="biryani" id="biryani" value="Biryani" class="custom-control-input"/>
+                                <label class="custom-control-label" for="biryani">Biryani</label>
+                            </div>     
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="roti" id="roti" value="Roti" class="custom-control-input"/>
+                                <label class="custom-control-label" for="roti">Roti</label>
+                            </div>           
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="naan" id="naan" value="Naan" class="custom-control-input"/>
+                                <label class="custom-control-label" for="naan">Naan</label>
+                            </div> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="sweet-r" id="sweet-r" value="Sweet(Regular)" class="custom-control-input"/>
+                                <label class="custom-control-label" for="sweet-r">Sweet (Regular)</label>
+                            </div>           
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="ice-cream" id="ice-cream" value="Ice-Cream_With_Two_Sauce" class="custom-control-input"/> 
+                                <label class="custom-control-label" for="ice-cream">Ice-Cream (Limited)</label>
+                            </div>                       
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="juice" id="juice" value="Juice/Mocktails" class="custom-control-input"/>
+                                <label class="custom-control-label" for="juice">Juice / Mocktails</label>
+                            </div>           
+                        </td>
+                        <td>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="dessert" id="dessert" value="Dessert" class="custom-control-input"/>
+                                <label class="custom-control-label" for="dessert">Dessert</label>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <button type="button" id="viewDetailsBtn" class="btn btn-info" style="margin-top: 10px;">View Details</button>
+            </form>
+        </div>
+        
+        <div id="update" style="display: none;">
+            <form id="updateMenuForm">
+                <div class="menu-item">
+                    <label style="margin-bottom: -3%;">Selected Items</label>
+                    <textarea rows="7" cols="50" name="detail" class="form-control m-item" placeholder="Selected Items" style="margin: 2%; height: 15%; width: 95%;" readonly required></textarea>
+                </div>
+                <textarea name="description" rows="5" style="margin: 2%; height: 15%; width: 95%;" class="form-control" cols="50" placeholder="Additional Details"></textarea>
+                <div>
+                    <input type="number" name="price" style="margin: 2%; height: 5%; width: 95%;" class="form-control" placeholder="New Price" required/>
+                </div>
+                <center><button type="submit" class="btn btn-primary" style="margin-top: 10px;">Confirm Update</button></center>
+            </form>
+        </div>
+        
+        <script>
+            document.getElementById('viewDetailsBtn').addEventListener('click', function() {
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+                const selectedItems = Array.from(checkboxes).map(cb => cb.value).join(' ');
+                document.querySelector('textarea[name="detail"]').value = selectedItems || 'No items selected';
+                document.getElementById('update').style.display = 'block';
+            });
+            
+            document.getElementById('updateMenuForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const price = document.querySelector('input[name="price"]').value;
+                if (price) {
+                    alert('Menu updated successfully!');
+                    window.location.href = 'admin-panel.html';
+                } else {
+                    alert('Please enter a price');
+                }
+            });
+        </script>
+    </body>
+</html> 

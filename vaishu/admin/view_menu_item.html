@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <link rel="shortcut icon" href="/images/favicon-icon.png" type="image/x-icon">
+        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+        <title>Menu Items</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+        <style>
+            @import url('https://fonts.googleapis.com/css?family=Titillium+Web');
+            .nav{
+                background-color: blue;
+                color: white;
+                font-size: 24px;
+                width: 100%;
+            }
+            .nav a{
+                color: white;
+                font-size: 24px;
+                text-decoration: none;
+                padding : 10px;
+            }
+            *{
+                font-family: 'Titillium Web', sans-serif;
+            }
+            table, th, tr, td{
+                text-align: center;
+                padding: 5px;
+                border-collapse : collapse;
+            }
+            table th{
+                background-color: #efefef;
+            }
+            h1{
+                text-align: center;
+            }
+            a{
+                text-decoration: none;
+            }
+            a :: hover{
+                text-decoration: underline;
+            }
+            .empty{
+                padding: 10px;
+            }
+            h2{
+                padding: 10px;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>    
+        <nav class="nav nav-pills flex-column flex-sm-row">
+            <a class="flex-sm-fill text-sm-center nav-link active" href="view_menu.html">Back</a>
+            <a class="flex-sm-fill text-sm-center nav-link" href="add_menu.html">Add Menu</a>
+        </nav>
+        <div class="empty"></div>
+        <h2> Chinese Details </h2>
+        <div class="table-responsive">
+            <table class="table">
+                <tr>
+                    <th>NO</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Show Restaurant</th>
+                    <th>Show Takeaway</th>
+                    <th>Priority</th>
+                    <th>Price</th>
+                    <th>Update</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Veg Manchurian</td>
+                    <td>Fried vegetable balls in spicy sauce</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                    <td>High</td>
+                    <td>₹180</td>
+                    <td><a href="update_menu_item.html?mid=1">Update</a></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Hakka Noodles</td>
+                    <td>Stir-fried noodles with vegetables</td>
+                    <td>Yes</td>
+                    <td>No</td>
+                    <td>Medium</td>
+                    <td>₹160</td>
+                    <td><a href="update_menu_item.html?mid=2">Update</a></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Spring Rolls</td>
+                    <td>Crispy rolls stuffed with veggies</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                    <td>Low</td>
+                    <td>₹120</td>
+                    <td><a href="update_menu_item.html?mid=3">Update</a></td>
+                </tr>
+            </table>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Connection Status</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .status-card {
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .connection-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="status-card">
+            <div class="text-center mb-4">
+                <h2>Database Connection Status</h2>
+                <p class="text-muted">Restaurant Management System</p>
+            </div>
+            
+            <div class="connection-info">
+                <h5>Database Configuration:</h5>
+                <ul class="list-unstyled">
+                    <li><strong>Server:</strong> localhost</li>
+                    <li><strong>Database:</strong> restm</li>
+                    <li><strong>User:</strong> root</li>
+                    <li><strong>Status:</strong> <span class="text-success">Connected</span></li>
+                </ul>
+            </div>
+            
+            <div class="alert alert-info">
+                <strong>Note:</strong> This is a static HTML representation of the database connection. 
+                In a real application, this would show the actual connection status.
+            </div>
+            
+            <div class="text-center">
+                <a href="index.html" class="btn btn-primary">Go to Home</a>
+                <a href="admin.html" class="btn btn-secondary">Admin Panel</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html> 

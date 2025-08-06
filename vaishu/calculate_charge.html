@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Charge - Indian Restaurant</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-center">Banquet Booking & Charge Calculation</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="bookingForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Personal Information</h5>
+                                    <div class="form-group">
+                                        <label for="user">Full Name:</label>
+                                        <input type="text" class="form-control" id="user" name="user" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">Email:</label>
+                                        <input type="email" class="form-control" id="email" name="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="mobile">Mobile Number:</label>
+                                        <input type="tel" class="form-control" id="mobile" name="mobile" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="address">Address:</label>
+                                        <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Booking Details</h5>
+                                    <div class="form-group">
+                                        <label for="plan">Banquet Plan:</label>
+                                        <select class="form-control" id="plan" name="plan" required>
+                                            <option value="">Select Plan</option>
+                                            <option value="Basic">Basic Plan</option>
+                                            <option value="Standard">Standard Plan</option>
+                                            <option value="Premium">Premium Plan</option>
+                                            <option value="Luxury">Luxury Plan</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="date">Date:</label>
+                                        <input type="date" class="form-control" id="date" name="date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="time">Time:</label>
+                                        <select class="form-control" id="time" name="time" required>
+                                            <option value="">Select Time</option>
+                                            <option value="08:00">08:00 AM</option>
+                                            <option value="09:00">09:00 AM</option>
+                                            <option value="10:00">10:00 AM</option>
+                                            <option value="11:00">11:00 AM</option>
+                                            <option value="12:00">12:00 PM</option>
+                                            <option value="13:00">01:00 PM</option>
+                                            <option value="14:00">02:00 PM</option>
+                                            <option value="15:00">03:00 PM</option>
+                                            <option value="16:00">04:00 PM</option>
+                                            <option value="17:00">05:00 PM</option>
+                                            <option value="18:00">06:00 PM</option>
+                                            <option value="19:00">07:00 PM</option>
+                                            <option value="20:00">08:00 PM</option>
+                                            <option value="21:00">09:00 PM</option>
+                                            <option value="22:00">10:00 PM</option>
+                                            <option value="23:00">11:00 PM</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="slot">Duration (Hours):</label>
+                                        <select class="form-control" id="slot" name="slot" required>
+                                            <option value="">Select Duration</option>
+                                            <option value="1">1 Hour</option>
+                                            <option value="2">2 Hours</option>
+                                            <option value="3">3 Hours</option>
+                                            <option value="4">4 Hours</option>
+                                            <option value="5">5 Hours</option>
+                                            <option value="6">6 Hours</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="extra">Extra Services:</label>
+                                        <textarea class="form-control" id="extra" name="extra" rows="3" placeholder="Any additional services required"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="reason">Reason for Booking:</label>
+                                        <textarea class="form-control" id="reason" name="reason" rows="3" placeholder="Wedding, Birthday, Corporate Event, etc."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center mt-3">
+                                <button type="submit" class="btn btn-primary">Calculate Charge</button>
+                            </div>
+                        </form>
+                        <div id="calculationResult" class="mt-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery-3.2.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const resultDiv = document.getElementById('calculationResult');
+            
+            const plan = document.getElementById('plan').value;
+            const slot = document.getElementById('slot').value;
+            
+            if (plan && slot) {
+                // Simulate price calculation based on plan
+                let basePrice = 0;
+                switch(plan) {
+                    case 'Basic': basePrice = 5000; break;
+                    case 'Standard': basePrice = 8000; break;
+                    case 'Premium': basePrice = 12000; break;
+                    case 'Luxury': basePrice = 20000; break;
+                    default: basePrice = 5000;
+                }
+                
+                const total = basePrice * parseInt(slot);
+                
+                resultDiv.innerHTML = `
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h4>Charge Calculation</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Plan:</strong> ${plan}</p>
+                                    <p><strong>Duration:</strong> ${slot} Hours</p>
+                                    <p><strong>Base Price per Hour:</strong> ₹${basePrice}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Total Amount:</strong> ₹${total}</p>
+                                    <p><strong>GST (18%):</strong> ₹${Math.round(total * 0.18)}</p>
+                                    <p><strong>Final Amount:</strong> ₹${Math.round(total * 1.18)}</p>
+                                </div>
+                            </div>
+                            <div class="text-center mt-3">
+                                <button class="btn btn-success" onclick="confirmBooking()">Confirm Booking</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = '<div class="alert alert-warning">Please select plan and duration</div>';
+            }
+        });
+        
+        function confirmBooking() {
+            alert('Booking confirmed! You will receive a confirmation email shortly.');
+        }
+    </script>
+</body>
+</html> 

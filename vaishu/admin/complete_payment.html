@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Complete Payment</title>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+        <style>
+            @import url('https://fonts.googleapis.com/css?family=Titillium+Web');
+            .nav{
+                background-color: blue;
+                color: white;
+                font-size: 24px;
+                width: 100%;
+            }
+            .nav a{
+                color: white;
+                font-size: 24px;
+                text-decoration: none;
+                padding : 10px;
+            }
+            *{
+                font-family: 'Titillium Web', sans-serif;
+            }
+            table, th, tr, td{
+                text-align: center;
+                padding: 5px;
+                border-collapse : collapse;
+            }
+            table th{
+                background-color: #efefef;
+            }
+            h1{
+                text-align: center;
+            }
+            a{
+                text-decoration: none;
+            }
+            a :: hover{
+                text-decoration: underline;
+            }
+            h2{
+                padding: 10px;
+                text-align: center;
+            }
+            .empty{
+                padding: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="nav nav-pills flex-column flex-sm-row">
+            <a class="flex-sm-fill text-sm-center nav-link active" href="admin-panel.html">Back to Admin Panel</a>
+        </nav>
+        <h2>Complete Payment</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Reason</th>
+                        <th>Time</th>
+                        <th>Date</th>
+                        <th>Extra Service</th>
+                        <th>Total Bill</th>
+                        <th>Remaining Payment</th>
+                        <th>Complete Payment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rahul Sharma</td>
+                        <td>rahul@email.com</td>
+                        <td>9876543210</td>
+                        <td>123 Main Street, City</td>
+                        <td>Wedding Reception</td>
+                        <td>07:30:00 PM</td>
+                        <td>25/12/2024</td>
+                        <td>Decoration</td>
+                        <td>₹25,000</td>
+                        <td>₹5,000</td>
+                        <td><a href="complete_pay.html?Bbid=1001">Pay</a></td>
+                    </tr>
+                    <tr>
+                        <td>Priya Patel</td>
+                        <td>priya@email.com</td>
+                        <td>9876543211</td>
+                        <td>456 Park Avenue, Town</td>
+                        <td>Birthday Party</td>
+                        <td>06:00:00 PM</td>
+                        <td>30/12/2024</td>
+                        <td>Music System</td>
+                        <td>₹18,000</td>
+                        <td>₹3,000</td>
+                        <td><a href="complete_pay.html?Bbid=1002">Pay</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html> 

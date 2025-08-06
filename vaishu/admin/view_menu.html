@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="shortcut icon" href="/images/favicon-icon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <title>Menu - Admin</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Titillium+Web');
+        .nav{
+            background-color: blue;
+            color: white;
+            font-size: 24px;
+            width: 100%;
+        }
+        .nav a{
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            padding : 10px;
+        }
+        *{
+            font-family: 'Titillium Web', sans-serif;
+        }
+        table, th, tr, td{
+            text-align: center;
+            padding: 5px;
+            border-collapse : collapse;
+        }
+        table th{
+            background-color: #efefef;
+        }
+        h1{
+            text-align: center;
+        }
+        a{
+            text-decoration: none;
+        }
+        a:hover{
+            text-decoration: underline;
+        }
+        .empty{
+            padding: 10px;
+        }
+        h2{
+            padding: 10px;
+            text-align: center;
+        }
+        .category-image {
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>    
+    <nav class="nav nav-pills flex-column flex-sm-row">
+        <a class="flex-sm-fill text-sm-center nav-link active" href="admin-panel.html">Home</a>
+        <a class="flex-sm-fill text-sm-center nav-link" href="add_menu.html">Add Menu</a>
+        <a class="flex-sm-fill text-sm-center nav-link" href="add_category.html">Add Category</a>
+    </nav>
+    <div class="empty">
+    </div>
+    <h2>Menu Details</h2>
+    <div class="table-responsive">
+        <table class="table">
+            <tr>
+                <th>NO</th>
+                <th>Image</th>
+                <th>Category Name</th>
+                <th>Total Products</th>
+                <th>View</th>
+                <th>Update</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td><img src="../menu_img/chinese.jpg" height="200" width="200" alt="Chinese Food" class="category-image"/></td>
+                <td>Chinese</td>
+                <td>8</td>
+                <td><a href="view_menu_item.html?type=1">View</a></td>
+                <td><a href="update_category.html?type=1">Update</a></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><img src="../menu_img/tandoori.jpg" height="200" width="200" alt="Tandoori Food" class="category-image"/></td>
+                <td>Tandoori</td>
+                <td>12</td>
+                <td><a href="view_menu_item.html?type=2">View</a></td>
+                <td><a href="update_category.html?type=2">Update</a></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><img src="../menu_img/kathiyawadi.jpg" height="200" width="200" alt="Kathiyawadi Food" class="category-image"/></td>
+                <td>Kathiyawadi</td>
+                <td>6</td>
+                <td><a href="view_menu_item.html?type=3">View</a></td>
+                <td><a href="update_category.html?type=3">Update</a></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><img src="../menu_img/pantry.jpg" height="200" width="200" alt="Pantry Items" class="category-image"/></td>
+                <td>Pantry</td>
+                <td>15</td>
+                <td><a href="view_menu_item.html?type=4">View</a></td>
+                <td><a href="update_category.html?type=4">Update</a></td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td><img src="../menu_img/ice.jpg" height="200" width="200" alt="Ice Cream" class="category-image"/></td>
+                <td>Ice Cream</td>
+                <td>5</td>
+                <td><a href="view_menu_item.html?type=5">View</a></td>
+                <td><a href="update_category.html?type=5">Update</a></td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td><img src="../menu_img/tea.jpg" height="200" width="200" alt="Beverages" class="category-image"/></td>
+                <td>Beverages</td>
+                <td>10</td>
+                <td><a href="view_menu_item.html?type=6">View</a></td>
+                <td><a href="update_category.html?type=6">Update</a></td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html> 

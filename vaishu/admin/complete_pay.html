@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Complete Payment</title>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+        <style>
+            .container {
+                margin-top: 50px;
+            }
+            .payment-form {
+                max-width: 500px;
+                margin: 0 auto;
+                padding: 20px;
+            }
+            .nav{
+                background-color: blue;
+                color: white;
+                font-size: 24px;
+                width: 100%;
+            }
+            .nav a{
+                color: white;
+                font-size: 24px;
+                text-decoration: none;
+                padding : 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="nav nav-pills flex-column flex-sm-row">
+            <a class="flex-sm-fill text-sm-center nav-link active" href="complete_payment.html">Back to Payments</a>
+        </nav>
+        <div class="container">
+            <div class="payment-form">
+                <h2 class="text-center mb-4">Complete Payment</h2>
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label for="amount">Payment Amount</label>
+                        <input type="number" class="form-control" id="amount" name="amount" placeholder="Amount" value="5000" required>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">Submit Payment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script>
+            // Get booking ID from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const Bbid = urlParams.get('Bbid');
+            if (Bbid) {
+                document.querySelector('h2').textContent = `Complete Payment - Booking #${Bbid}`;
+            }
+            
+            document.getElementById('paymentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const amount = document.getElementById('amount').value;
+                if (amount && amount > 0) {
+                    alert('Payment completed successfully!');
+                    window.location.href = 'complete_payment.html';
+                } else {
+                    alert('Please enter a valid amount.');
+                }
+            });
+        </script>
+    </body>
+</html> 

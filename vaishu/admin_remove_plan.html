@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Plan - Admin</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Titillium+Web');
+        *{
+            font-family: 'Titillium Web', sans-serif;
+        }
+        .confirmation-box {
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="confirmation-box">
+            <div class="text-center mb-4">
+                <h2>Remove Banquet Plan</h2>
+                <p class="text-muted">Are you sure you want to remove this plan?</p>
+            </div>
+            
+            <div class="alert alert-warning">
+                <strong>Warning:</strong> This action cannot be undone. The plan will be permanently deleted.
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <button class="btn btn-danger btn-block" onclick="confirmRemove()">Yes, Remove Plan</button>
+                </div>
+                <div class="col-md-6">
+                    <a href="admin_display_plan.html" class="btn btn-secondary btn-block">Cancel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function confirmRemove() {
+            if (confirm('Are you absolutely sure you want to remove this plan?')) {
+                alert('Plan removed successfully!');
+                window.location.href = 'admin_display_plan.html';
+            }
+        }
+        
+        // Get the plan ID from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const mbid = urlParams.get('mbid');
+        
+        if (mbid) {
+            document.querySelector('p.text-muted').textContent = `Are you sure you want to remove plan ID: ${mbid}?`;
+        }
+    </script>
+</body>
+</html> 
